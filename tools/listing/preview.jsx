@@ -120,9 +120,7 @@ createRoot(document.getElementById("app")).render(
               boxShadow: dark ? "0 4px 8px #0003" : "0 4px 16px #0000000a",
             }}
           >
-            <div style={{ maxHeight: 440, overflowY: "auto", padding: "4px 0" }}>
-              <MenuContent />
-            </div>
+            <MenuContent />
           </section>
           <Composer />
         </>
@@ -146,7 +144,14 @@ function Conversation() {
 
 function MenuContent() {
   return (
-    <div style={{ padding: 12, paddingBottom: compact ? 20 : 12 }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        maxHeight: compact ? 440 : 438,
+        overflow: "hidden",
+      }}
+    >
       <PinsPopover
         workspaceId="sample"
         host={host}

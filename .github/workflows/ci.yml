@@ -42,7 +42,7 @@ jobs:
       - run: npm run check:distribution
 
   install:
-    name: Clean install (Paseo 0.15.4)
+    name: Clean install (Paseo 0.20.2)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -54,7 +54,7 @@ jobs:
           node-version: 24
       # Deliberately do not run npm ci in the plugin checkout.
       - name: Install the minimum supported Paseo CLI separately
-        run: npm install --prefix "$RUNNER_TEMP/paseo-cli" --no-audit --no-fund @getpaseo/cli@0.15.4
+        run: npm install --prefix "$RUNNER_TEMP/paseo-cli" --no-audit --no-fund @getpaseo/cli@0.20.2
       - name: Install and reload committed plugin sources
         env:
           RELEASE_GIT_REF: ${{ inputs.git-ref }}

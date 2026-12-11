@@ -1,12 +1,11 @@
 import type { PluginButtonContentProps } from "@getpaseo/plugin/client";
-import { Icon } from "@getpaseo/plugin/client/ui";
+import { Icon, ScrollView } from "@getpaseo/plugin/client/ui";
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import {
   BackHandler,
   Dimensions,
   Platform,
   Pressable,
-  ScrollView,
   Text,
   View,
   type ViewStyle,

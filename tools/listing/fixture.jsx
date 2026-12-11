@@ -1,5 +1,7 @@
 import { icons } from "lucide-react";
 
+export { ScrollView } from "react-native";
+
 const timestamp = "2026-11-16T12:00:00.000Z";
 const definitions = [
   [
@@ -45,6 +47,20 @@ let pins = definitions.map(([key, title, type, url, section, reason], index) => 
   readAttentionToken: null,
   consumedNotificationIds: [],
 }));
+const params = new URLSearchParams(location.search);
+if (params.has("empty")) pins = [];
+if (params.has("long")) {
+  pins.push(
+    ...Array.from({ length: 30 }, (_, index) => ({
+      ...pins[0],
+      key: `extra-${index}`,
+      instanceId: `extra-${index}`,
+      title: `Extra resource ${index + 1}`,
+      section: "reference",
+      attention: null,
+    })),
+  );
+}
 const sections = [
   { key: "work", title: "In progress", source: "agent" },
   { key: "reference", title: "Reference", source: "repo" },

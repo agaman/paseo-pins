@@ -60,10 +60,8 @@ async function fixture(t: { after(fn: () => Promise<void>): void }) {
   const sdk = createPaseoApi({
     getLastServerInfoMessage: () => ({ serverId: "test-host" }),
     supportsBackgroundWorkspaces: () => false,
-    fetchWorkspaces: async () => ({
-      entries: [{ id: "a", workspaceDirectory: "/tmp/pins-test" }],
-      pageInfo: { nextCursor: null },
-    }),
+    findWorkspace: async (id: string) =>
+      id === "a" ? { id: "a", workspaceDirectory: "/tmp/pins-test" } : null,
     createAgent: async (input: {
       agentId: string;
       workspaceId: string;

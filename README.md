@@ -23,7 +23,7 @@
 
 ## Get started
 
-Requires Paseo **0.15.4 or later** on both the daemon and app. Enable plugins in **Settings → Plugins**, then install from this repository:
+Requires Paseo **0.20.2 or later** on the daemon and **0.20.3 or later** in the app. Enable plugins in **Settings → Plugins**, then install from this repository:
 
 ```sh
 paseo plugin add git:agaman/paseo-pins

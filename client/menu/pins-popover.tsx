@@ -1,6 +1,7 @@
 import { openExternalUrl, type PluginButtonContentProps } from "@getpaseo/plugin/client";
+import { ScrollView } from "@getpaseo/plugin/client/ui";
 import { useRef, useState } from "react";
-import { Pressable, Text, View, type ViewStyle } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import type { AcknowledgmentEntries } from "../../shared/pin-rpc";
 import { isUnread, type Pin } from "../../shared/pins";
 import { groupPins } from "../../shared/sections";
@@ -46,7 +47,7 @@ export function PinsPopover({
   const touch = useTouchControls();
   const native = layout.platform !== "web";
   const bottomActions = layout.compact && !native;
-  // Match the host surface for the unread dot cutout and opaque sticky toolbar.
+  // Match the host surface for the unread dot cutout and fixed toolbar.
   // Paseo's SheetBackground uses surface0 on both native and compact web.
   const surface = layout.compact ? theme.colors.surface0 : theme.colors.surface1;
   const inFlight = useRef(false);
@@ -166,46 +167,19 @@ export function PinsPopover({
         flexDirection: "row",
         justifyContent: bottomActions ? "space-around" : "flex-end",
         gap: 4,
-        // Extend the divider through the host inset, preserving action alignment.
-        marginHorizontal: -4,
+        flexShrink: 0,
         paddingLeft: 4,
         paddingRight: 8,
-        marginTop: layout.compact ? 0 : -2,
-        marginBottom: bottomActions ? 0 : 4,
-        paddingBottom: bottomActions ? 0 : 4,
+        paddingTop: layout.compact ? 4 : 2,
+        paddingBottom: 4,
         borderBottomWidth: bottomActions ? 0 : 1,
         borderTopWidth: bottomActions ? 1 : 0,
         borderTopColor: theme.colors.border,
         backgroundColor: surface,
         borderBottomColor: theme.colors.border,
         zIndex: groups.length + 2,
-        // Web CSS sticks within the host's scroll area without introducing a second scroller.
-        // Native sheets own their ScrollView and expose no sticky-header registration.
-        ...(!native && !bottomActions
-          ? {
-              position: "sticky" as ViewStyle["position"],
-              // Match the resting inset: desktop host padding (4px) minus our 2px top trim.
-              top: layout.compact ? 0 : 2,
-              backgroundColor: surface,
-            }
-          : {}),
       }}
     >
-      {!native && !bottomActions && (
-        <View
-          pointerEvents="none"
-          accessible={false}
-          style={{
-            // Cover the host's top inset as rows pass behind the sticky toolbar.
-            position: "absolute",
-            top: -16,
-            height: 16,
-            left: 0,
-            right: 0,
-            backgroundColor: surface,
-          }}
-        />
-      )}
       {!empty && (
         <>
           <MenuAction
@@ -256,17 +230,13 @@ export function PinsPopover({
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        marginTop: 6,
-        marginHorizontal: -4,
+        flexShrink: 0,
         paddingHorizontal: 12,
         paddingVertical: 8,
         borderTopWidth: 1,
         borderTopColor: theme.colors.border,
         backgroundColor: surface,
         zIndex: groups.length + 1,
-        ...(!native && !bottomActions
-          ? { position: "sticky" as ViewStyle["position"], bottom: 0 }
-          : {}),
       }}
     >
       <View style={{ flex: 1, minWidth: 0 }} accessibilityLiveRegion="polite">
@@ -299,20 +269,19 @@ export function PinsPopover({
     <RepoSourceLayer
       theme={theme}
       style={{
-        // Paseo enforces a 280px popover minimum: 2px border + 24px host padding.
-        width: layout.compact ? "100%" : 254,
+        // The host supplies bounds; Pins owns spacing and the single body scroller.
+        width: layout.compact ? "100%" : 278,
         maxWidth: "100%",
+        flex: 1,
+        minHeight: 0,
       }}
     >
-      {/* Cancel the host content padding down to the built-in menu's four-pixel row inset. */}
-      <View
-        style={{
-          gap: 0,
-          marginHorizontal: -8,
-          marginVertical: -12,
-        }}
+      {!bottomActions && actions}
+      <ScrollView
+        testID="pins-body"
+        style={{ flex: 1, minHeight: 0 }}
+        contentContainerStyle={{ padding: 4 }}
       >
-        {!bottomActions && actions}
         {query.data?.config?.error && (
           <View style={{ padding: 8, gap: 5 }}>
             <Text accessibilityRole="alert" style={muted}>
@@ -458,26 +427,9 @@ export function PinsPopover({
             ))}
           </View>
         ))}
-        {bottomActions ? (
-          <View
-            testID="pins-footer"
-            style={{
-              position: "sticky" as ViewStyle["position"],
-              // Match the host page inset and sheet safe-area padding.
-              bottom: "calc(8px + env(safe-area-inset-bottom, 0px))" as ViewStyle["bottom"],
-              // Paint the inset without an absolute child extending the scroll range.
-              boxShadow: `0 calc(8px + env(safe-area-inset-bottom, 0px)) 0 0 ${surface}`,
-              backgroundColor: surface,
-              zIndex: groups.length + 2,
-            }}
-          >
-            {removalNotice}
-            {actions}
-          </View>
-        ) : (
-          removalNotice
-        )}
-      </View>
+      </ScrollView>
+      {removalNotice}
+      {bottomActions && actions}
     </RepoSourceLayer>
   );
 }

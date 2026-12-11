@@ -30,7 +30,7 @@ The notice at the bottom offers **Undo** until you close the menu. A later remov
 
 | Problem | What to check |
 | --- | --- |
-| Pins is missing | Check the intended host under Settings → Plugins. The plugin must be enabled and running; daemon and app need Paseo 0.15.4 or later. |
+| Pins is missing | Check the intended host under Settings → Plugins. The plugin must be enabled and running; the daemon needs Paseo 0.20.2 or later and the app needs 0.20.3 or later. |
 | An agent cannot add pins | Enable Paseo tools in Settings → your host → Agents. Start a new conversation or let the existing session reopen. A turn already running during plugin reload may still have old tool bindings. |
 | Refresh fails | Expand its error. Check that a provider is available and authenticated. In Pins settings, choose Automatic or an available saved profile. Manage profiles under Settings → your host → Agents. |
 | Refresh misses a resource | Ask the workspace agent to pin it directly. Discovery is selective and may lack enough conversation context. |

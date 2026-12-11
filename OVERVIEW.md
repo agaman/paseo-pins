@@ -9,7 +9,7 @@ Agents can add, organize, and maintain pins as they work. The plugin adds tools 
 
 ## Setup
 
-Requires Paseo **0.15.4 or later** on both the daemon and app. Enable **Paseo tools** under **Settings → your host → Agents** so agents can manage pins. New or reopened agent sessions receive the tools and guidance.
+Requires Paseo **0.20.2 or later** on the daemon and **0.20.3 or later** in the app. Enable **Paseo tools** under **Settings → your host → Agents** so agents can manage pins. New or reopened agent sessions receive the tools and guidance.
 
 Find and Refresh need an available, authenticated agent provider. In Pins settings, **Automatic** uses the workspace agent's provider and model, falling back to an available provider when needed. Choose a saved agent profile to use it across the host's workspaces.
 

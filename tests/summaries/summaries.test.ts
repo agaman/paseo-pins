@@ -28,6 +28,8 @@ const agent = (id = "agent-a"): PluginHookAgent => ({
   cwd: "/tmp",
   title: "Test",
   parentAgentId: null,
+  background: false,
+  metadata: {},
 });
 
 async function fixture(t: { after(fn: () => Promise<void>): void }) {

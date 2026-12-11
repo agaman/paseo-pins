@@ -13,7 +13,7 @@ const manifestSchema = z.object({
   media: z.array(z.string().min(1)).optional(),
 });
 
-// Pins ships without dependency installation. These modules are supplied by Paseo 0.15.4.
+// Pins ships without dependency installation. These modules are supplied by the supported Paseo daemon and app runtimes.
 const hostModules = new Set([
   "@getpaseo/plugin",
   "@getpaseo/plugin/client",

@@ -2,4 +2,7 @@
 set -eu
 
 cd "$(git rev-parse --show-toplevel)"
+# Tests create temporary repositories. Do not let Git's hook environment redirect
+# their Git commands back into this checkout or its index.
+unset $(git rev-parse --local-env-vars)
 exec npm run check
